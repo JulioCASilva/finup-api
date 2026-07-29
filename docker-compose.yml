@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: finup-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: finup
+      POSTGRES_USER: finup
+      POSTGRES_PASSWORD: finup
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - finup_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  finup_postgres_data:
